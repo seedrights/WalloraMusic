@@ -36,6 +36,7 @@
         <div class="panel-kicker"><span>EXPLORE THE LIBRARY</span><span>MUSIC / INSTRUMENTALS / SFX</span></div>
         <div class="library-header"><span class="eyebrow">Find the sound for your story</span><h2 id="library-title">Your creative <em>soundtrack.</em></h2><p>Explore sound effects and music made for your next reel, video, or edit.</p></div>
         <div class="filter-bar" aria-label="Browse sound collections"><button class="filter active" data-filter="All" aria-pressed="true">All sounds</button><button class="filter" data-filter="Effects" aria-pressed="false">Effects</button><button class="filter" data-filter="Editing" aria-pressed="false">Editing</button></div>
+        <div class="library-account"><button type="button" class="filter" id="library-signin">Subscriber sign in</button><button type="button" class="filter" id="library-signout" hidden>Sign out</button><span id="library-status" role="status">Sign in with your checkout email to check access.</span></div>
         <div class="library-catalog" id="library-catalog"></div>
         <p class="catalog-note">Sound collection preview. A subscription is required for access.</p>
       </section>
@@ -43,11 +44,11 @@
         <div class="panel-kicker"><span>CHOOSE YOUR PLAN</span><span>✳</span></div>
         <div class="checkout-header"><span class="eyebrow">Made for your workflow</span><h2 id="checkout-title" tabindex="-1">More sound. <em>More possibilities.</em></h2><p>Choose the access that fits how you create, from listening to flexible downloads.</p></div>
         <div class="plans" aria-label="Monthly membership plans">
-          <article class="plan-card"><div class="plan-top"><div><span class="plan-label">THE LISTENING PLAN</span><h3>Club</h3></div><p class="price">$19.99<span> / month</span></p></div><p>Explore the full library and listen to your heart’s content.</p><ul><li>Full library access</li><li>Listening access</li></ul><button class="plan-button" type="button" data-plan="Club">Choose Club</button></article>
-          <article class="plan-card featured"><div class="plan-top"><div><span class="plan-label">THE CREATOR PLAN</span><h3>House</h3></div><p class="price">$29.99<span> / month</span></p></div><p>Everything in Club, with downloads for your creative workflow.</p><ul><li>Full library and listening access</li><li>Downloading rights</li></ul><button class="plan-button" type="button" data-plan="House">Choose House</button></article>
-          <article class="plan-card"><div class="plan-top"><div><span class="plan-label">THE ULTIMATE PLAN</span><h3>Vibe</h3></div><p class="price">$99.99<span> / month</span></p></div><p>More ways to work with the sounds you love.</p><ul><li>Everything in House</li><li>320 kbps audio downloads</li><li>Five download formats</li><li>More features</li></ul><button class="plan-button" type="button" data-plan="Vibe">Choose Vibe</button></article>
+          <article class="plan-card"><div class="plan-top"><div><span class="plan-label">THE LISTENING PLAN</span><h3>Club</h3></div><p class="price">$19.99<span> / month</span></p></div><p>Explore the full library and listen to your heart’s content.</p><ul><li>Full library access</li><li>Listening access</li></ul><a class="plan-button checkout-link" href="https://whop.com/checkout/ch_i9rfNiZAvprtIeM/" target="_blank" rel="noopener noreferrer">Choose Club</a></article>
+          <article class="plan-card featured"><div class="plan-top"><div><span class="plan-label">THE CREATOR PLAN</span><h3>House</h3></div><p class="price">$29.99<span> / month</span></p></div><p>Everything in Club, with downloads for your creative workflow.</p><ul><li>Full library and listening access</li><li>Downloading rights</li></ul><a class="plan-button checkout-link" href="https://whop.com/checkout/ch_lyd3mYh7FOK6e0Z/" target="_blank" rel="noopener noreferrer">Choose House</a></article>
+          <article class="plan-card"><div class="plan-top"><div><span class="plan-label">THE ULTIMATE PLAN</span><h3>Vibe</h3></div><p class="price">$99.99<span> / month</span></p></div><p>More ways to work with the sounds you love.</p><ul><li>Everything in House</li><li>320 kbps audio downloads</li><li>Five download formats</li><li>More features</li></ul><a class="plan-button checkout-link" href="https://whop.com/checkout/ch_9v7o7PKu7ZPSu2c/" target="_blank" rel="noopener noreferrer">Choose Vibe</a></article>
         </div>
-        <p class="contact-note">Plans are not available to purchase yet. Select a plan to ask about it by email.</p>
+        <p class="contact-note">Checkout opens securely on Whop. Audio delivery and automatic access are being set up.</p>
         <div class="panel-bottom">INDEPENDENT SOUND <span>✳</span> CREATIVE FREEDOM</div>
       </section>
     </main>
@@ -63,13 +64,14 @@
     <div id="admin-dashboard" hidden><div class="admin-actions"><button class="plan-button" type="button" id="admin-payments">Payments</button><button class="plan-button" type="button" id="admin-memberships">Subscriptions</button><button class="plan-button" type="button" id="admin-signout">Sign out</button></div><form id="admin-search"><label for="payment-query">Find payments by email</label><input id="payment-query" type="email" placeholder="customer@example.com"><button class="plan-button" type="submit">Search payments</button></form><form id="admin-grant"><label for="grant-email">Grant library access by email</label><input id="grant-email" type="email" required placeholder="creator@example.com"><label for="grant-plan">Plan</label><select id="grant-plan"><option>Club</option><option>House</option><option>Vibe</option></select><button class="plan-button" type="submit">Save access</button></form><button class="plan-button" type="button" id="admin-grants">View access list</button><div id="admin-records"></div></div>
     <p id="admin-status" class="admin-notice" role="status">Sign in to continue.</p>
   </dialog>
+  <dialog class="access-dialog" id="library-login-dialog" aria-labelledby="library-login-title"><button class="dialog-close" type="button" aria-label="Close">×</button><span class="eyebrow">YOUR LIBRARY</span><h2 id="library-login-title">Welcome back.</h2><p>Use the same email as your Whop checkout. We’ll email you a secure sign-in link.</p><form id="library-login-form"><label for="library-email">Email address</label><input id="library-email" type="email" autocomplete="email" required placeholder="you@example.com"><button class="pay-button" type="submit">Email me a sign-in link</button></form><small id="library-login-message" role="status"></small></dialog>
   <dialog class="access-dialog" id="access-dialog" aria-labelledby="access-title">
     <button class="dialog-close" type="button" aria-label="Close">×</button>
     <span class="eyebrow">UNLOCK THE LIBRARY</span>
     <h2 id="access-title">Get access to this sound.</h2>
     <p>Enter your email and explore our subscription plans to access <strong id="selected-sound"></strong>.</p>
     <form id="access-form"><label for="access-email">Email address</label><input id="access-email" type="email" placeholder="you@example.com" autocomplete="email" required><button class="pay-button" type="submit">See subscription plans</button></form>
-    <small>Plans are not available to purchase yet. You can inquire by email.</small>
+    <small>Checkout opens on Whop. Audio delivery and automatic access are being set up.</small>
   </dialog>
   <script src="script.js"></script>
 </body>
