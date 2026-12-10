@@ -56,3 +56,51 @@ document.querySelectorAll('.mobile-section-button').forEach(button => button.add
   document.querySelectorAll('.panel').forEach(panel => panel.classList.toggle('mobile-active', panel.id === button.dataset.panel));
 }));
 document.querySelector('#year').textContent = new Date().getFullYear();
+
+const adminDialog = document.querySelector('#admin-dialog');
+document.querySelector('#admin-menu-open').addEventListener('click', () => adminDialog.showModal());
+adminDialog.querySelector('.dialog-close').addEventListener('click', () => adminDialog.close());
+adminDialog.addEventListener('click', event => { if (event.target === adminDialog) adminDialog.close(); });
+
+// The publishable key is intended for browser use; admin authorization is enforced by the function.
+const supabaseUrl = 'https://fzypdnboamrzivxyunqr.supabase.co';
+const supabasePublicKey = 'sb_publishable_AzTjsFIhtiPoT3tYZqoDYQ_dQk6jo9Q';
+let adminToken = '';
+const adminStatus = document.querySelector('#admin-status');
+const adminLogin = document.querySelector('#admin-login-form');
+const adminDashboard = document.querySelector('#admin-dashboard');
+function signOutAdmin() { adminToken = ''; adminLogin.hidden = false; adminDashboard.hidden = true; document.querySelector('#admin-password').value = ''; document.querySelector('#admin-records').replaceChildren(); adminStatus.textContent = 'Sign in to continue.'; }
+adminDialog.addEventListener('close', signOutAdmin);
+adminLogin.addEventListener('submit', async event => {
+  event.preventDefault(); adminStatus.textContent = 'Signing in…';
+  try {
+    const response = await fetch(`${supabaseUrl}/auth/v1/token?grant_type=password`, { method: 'POST', headers: { apikey: supabasePublicKey, 'Content-Type': 'application/json' }, body: JSON.stringify({ email: document.querySelector('#admin-email').value.trim(), password: document.querySelector('#admin-password').value }) });
+    const result = await response.json();
+    if (!response.ok || !result.access_token) throw new Error('Sign-in failed. Check your account credentials.');
+    adminToken = result.access_token; document.querySelector('#admin-password').value = ''; adminLogin.hidden = true; adminDashboard.hidden = false; await loadAdminRecords('payments');
+  } catch (error) { adminStatus.textContent = error.message || 'Could not sign in.'; }
+});
+async function loadAdminRecords(resource, query = '') {
+  adminStatus.textContent = 'Loading Whop records…'; document.querySelector('#admin-records').replaceChildren();
+  try {
+    const response = await fetch(`${supabaseUrl}/functions/v1/admin-whop`, { method: 'POST', headers: { apikey: supabasePublicKey, Authorization: `Bearer ${adminToken}`, 'Content-Type': 'application/json' }, body: JSON.stringify({ resource, query }) });
+    const result = await response.json(); if (!response.ok) throw new Error(result.error || 'Could not load Whop records.');
+    const records = Array.isArray(result.data) ? result.data : [];
+    adminStatus.textContent = records.length ? `${records.length} ${resource} shown.` : `No ${resource} found.`;
+    for (const record of records) { const card = document.createElement('pre'); card.className = 'admin-record'; card.textContent = JSON.stringify(record, null, 2); document.querySelector('#admin-records').append(card); }
+  } catch (error) { adminStatus.textContent = error.message || 'Could not load Whop records.'; }
+}
+document.querySelector('#admin-payments').addEventListener('click', () => loadAdminRecords('payments'));
+document.querySelector('#admin-memberships').addEventListener('click', () => loadAdminRecords('memberships'));
+document.querySelector('#admin-signout').addEventListener('click', signOutAdmin);
+document.querySelector('#admin-search').addEventListener('submit', event => { event.preventDefault(); loadAdminRecords('payments', document.querySelector('#payment-query').value.trim()); });
+
+document.querySelector('#admin-grants').addEventListener('click', () => loadAdminRecords('grants'));
+document.querySelector('#admin-grant').addEventListener('submit', async event => {
+  event.preventDefault(); adminStatus.textContent = 'Saving access…';
+  try {
+    const response = await fetch(`${supabaseUrl}/functions/v1/admin-whop`, { method: 'POST', headers: { apikey: supabasePublicKey, Authorization: `Bearer ${adminToken}`, 'Content-Type': 'application/json' }, body: JSON.stringify({ resource: 'grant', email: document.querySelector('#grant-email').value.trim(), plan: document.querySelector('#grant-plan').value }) });
+    const result = await response.json(); if (!response.ok) throw new Error(result.error || 'Unable to save access.');
+    document.querySelector('#grant-email').value = ''; await loadAdminRecords('grants');
+  } catch (error) { adminStatus.textContent = error.message || 'Unable to save access.'; }
+});
