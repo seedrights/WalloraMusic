@@ -1,0 +1,13 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "type": "pwa-chrome",
+      "request": "launch",
+      "name": "Wallora: Open live preview",
+      "url": "http://localhost:3000/",
+      "webRoot": "${workspaceFolder}/my-website",
+      "preLaunchTask": "Wallora: Live preview"
+    }
+  ]
+}

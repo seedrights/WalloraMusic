@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-label="Wallora Music logo">
+  <defs>
+    <linearGradient id="bg" x1="10" y1="8" x2="116" y2="120" gradientUnits="userSpaceOnUse"><stop stop-color="#8067e8"/><stop offset="1" stop-color="#4930a8"/></linearGradient>
+    <linearGradient id="accent" x1="27" y1="38" x2="99" y2="91" gradientUnits="userSpaceOnUse"><stop stop-color="#f4ffad"/><stop offset="1" stop-color="#d6f259"/></linearGradient>
+  </defs>
+  <rect x="0" y="0" width="128" height="128" rx="36" fill="url(#bg)"/>
+  <circle cx="64" cy="64" r="43" fill="#2d216a" fill-opacity=".26" stroke="#fff" stroke-opacity=".24" stroke-width="1.5"/>
+  <circle cx="64" cy="64" r="34" fill="none" stroke="#fff" stroke-opacity=".16" stroke-width="1.5"/>
+  <path d="M29 51.5 40 79.5 52 55 64 81 76 55 88 79.5 99 51.5" fill="none" stroke="url(#accent)" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="64" cy="37" r="3" fill="#fff"/>
+</svg>

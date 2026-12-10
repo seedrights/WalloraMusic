@@ -95,3 +95,12 @@ document.querySelector('#library-signout').addEventListener('click', async () =>
 });
 const authFragment = new URLSearchParams(window.location.hash.slice(1));
 if (authFragment.has('access_token')) { const token = authFragment.get('access_token'); history.replaceState(null, '', location.pathname + location.search); checkLibraryAccess(token); }
+
+const recordButton = document.querySelector('#record-interactive');
+recordButton.addEventListener('click', () => {
+  const oldFlash = recordButton.querySelector('.record-flash');
+  const nextFlash = oldFlash.cloneNode(false);
+  nextFlash.classList.add('is-active');
+  oldFlash.replaceWith(nextFlash);
+  if (typeof navigator.vibrate === 'function') navigator.vibrate(35);
+});

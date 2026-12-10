@@ -1,0 +1,19 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "Wallora: Live preview",
+      "type": "shell",
+      "command": "whop apps dev",
+      "options": { "cwd": "${workspaceFolder}/my-website" },
+      "isBackground": true,
+      "problemMatcher": {
+        "owner": "wallora-preview",
+        "pattern": [{ "regexp": "^(.*)$", "message": 1 }],
+        "background": { "activeOnStart": true, "beginsPattern": ".*", "endsPattern": ".*(Local:|localhost:3000).*" }
+      },
+      "presentation": { "reveal": "always", "panel": "dedicated" },
+      "runOptions": { "runOn": "folderOpen", "instanceLimit": 1 }
+    }
+  ]
+}

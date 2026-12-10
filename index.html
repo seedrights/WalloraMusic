@@ -2,6 +2,15 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
+  <script>
+    // The Whop app is the source of truth. Open it when the local preview is running.
+    if (window.location.protocol === 'file:') {
+      fetch('http://localhost:3000/', { mode: 'no-cors', signal: AbortSignal.timeout(1500) })
+        .then(() => window.location.replace('http://localhost:3000/'))
+        .catch(() => {});
+    }
+  </script>
+  <link rel="icon" type="image/svg+xml" href="assets/branding/wallora-mark.svg" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="theme-color" content="#171524" />
   <meta name="description" content="Explore an independent music and sound effects library for reels, YouTube videos, and creative edits." />
@@ -14,7 +23,7 @@
 <body>
   <div class="page-shell">
     <header class="site-header">
-      <a class="brand" href="index.html" aria-label="Wallora Music home"><span class="brand-mark">✳</span><span><strong>wallora<span class="brand-period">.</span></strong><small>MUSIC LIBRARY</small></span></a>
+      <a class="brand" href="index.html" aria-label="Wallora Music home"><img class="brand-mark" src="assets/branding/wallora-mark.svg" alt="" width="44" height="44" /><span><strong>wallora<span class="brand-period">.</span></strong><small>MUSIC LIBRARY</small></span></a>
       <div class="header-note"><span class="live-dot"></span> SOUND FOR WHAT YOU CREATE</div>
       <a class="header-link" href="about.html">Our story <span>↗</span></a>
     </header>
@@ -27,7 +36,7 @@
       <section class="panel reviews-panel" id="reviews" aria-labelledby="intro-title">
         <div class="panel-kicker"><span>INDEPENDENT SOUND LIBRARY</span><span>✳</span></div>
         <div class="intro-copy"><span class="eyebrow">Your next edit starts here</span><h1 id="intro-title">Find your<br /><em>sound.</em></h1><p>Independent music, instrumentals, and sound effects for the moments you want people to feel.</p></div>
-        <div class="record-art" aria-hidden="true"><div class="record-disc"><div class="record-label">W<br /><span>33⅓</span></div></div><span class="record-caption">MADE FOR<br />YOUR NEXT EDIT.</span><span class="record-star">✳</span></div>
+        <button class="record-art record-interactive" type="button" id="record-interactive" aria-label="Tap the spinning record for a light pulse"><span class="record-light-halo" aria-hidden="true"></span><span class="record-disc" aria-hidden="true"><span class="record-label">W<br /><span>33⅓</span></span></span><span class="record-flash" aria-hidden="true"></span><span class="record-caption">MADE FOR<br />YOUR NEXT EDIT.</span><span class="record-star" aria-hidden="true">✳</span></button>
         <div class="manifesto"><div><span class="eyebrow">MADE FOR CREATORS</span><h2>Sound brings it to life.</h2></div><p>From the first cut to the final frame, find a sound for every idea.</p></div>
         <div class="service-list"><div><span>01</span><strong>Music for your edits</strong><small>Independent sounds for reels and videos.</small></div><div><span>02</span><strong>Instrumentals & more</strong><small>Find the mood behind your story.</small></div><div><span>03</span><strong>Sound effects, too</strong><small>The little details that make a moment.</small></div></div>
         <div class="panel-bottom">MADE INDEPENDENTLY <span>✳</span> MADE TO CREATE</div>
