@@ -2,155 +2,65 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <meta name="theme-color" content="#e9e5df" />
-  <meta name="description" content="Explore the Wallora wallpaper collections: Samurai’s Horizon, Sunset Reflections, and Mediterranean Serenity." />
-  <title>Wallora — Wallpaper Collections</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#171524" />
+  <meta name="description" content="Explore an independent music and sound effects library for reels, YouTube videos, and creative edits." />
+  <title>Wallora Music — Made to be heard</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
   <div class="page-shell">
     <header class="site-header">
-      <a class="brand" href="index.html" aria-label="Wallora home">
-        <span class="brand-mark">◈</span>
-        <span>
-          <strong>Wallora</strong>
-          <small>Wallpaper Collections</small>
-        </span>
-      </a>
+      <a class="brand" href="index.html" aria-label="Wallora Music home"><span class="brand-mark">✳</span><span><strong>wallora<span class="brand-period">.</span></strong><small>MUSIC LIBRARY</small></span></a>
+      <div class="header-note"><span class="live-dot"></span> SOUND FOR WHAT YOU CREATE</div>
+      <a class="header-link" href="about.html">Our story <span>↗</span></a>
     </header>
-
     <nav class="mobile-section-nav" aria-label="Browse page sections">
-      <button class="mobile-section-button active" type="button" data-panel="reviews" aria-pressed="true">Reviews</button>
-      <button class="mobile-section-button" type="button" data-panel="writing" aria-pressed="false">Collections</button>
-      <button class="mobile-section-button" type="button" data-panel="order" aria-pressed="false">Order</button>
+      <button class="mobile-section-button active" type="button" data-panel="reviews" aria-pressed="true">Our world</button>
+      <button class="mobile-section-button" type="button" data-panel="writing" aria-pressed="false">Discover</button>
+      <button class="mobile-section-button" type="button" data-panel="order" aria-pressed="false">Plans</button>
     </nav>
-
     <main class="workspace">
-      <!-- LEFT: REVIEWS -->
-      <section class="panel reviews-panel" id="reviews" aria-labelledby="reviews-title">
-        <div class="review-panel-header">
-          <div class="panel-top">
-            <span class="eyebrow">Spaces inspired by our designs</span>
-            <h1 id="reviews-title">Wallpaper Reviews</h1>
-            <p>See what customers think of their new favorite backdrops.</p>
-          </div>
-          <button class="add-review-button" id="review-add-open" type="button" aria-label="Add a review" title="Add a review">+</button>
-        </div>
-
-        <div class="rating-summary" aria-label="Average rating 4.76 out of 5">
-          <div>
-            <strong id="review-average">4.76</strong>
-            <span class="stars">★★★★★</span>
-          </div>
-          <small id="review-count">Customer feedback</small>
-        </div>
-
-        <div class="review-list" id="review-list"></div>
-        <button class="review-load-more" id="review-load-more" type="button" aria-controls="review-list">Show more reviews</button>
-
-        <div class="review-footer">
-          <span class="trust-dot"></span>
-          <span>Designed with care • Digital downloads</span>
-        </div>
+      <section class="panel reviews-panel" id="reviews" aria-labelledby="intro-title">
+        <div class="panel-kicker"><span>INDEPENDENT SOUND LIBRARY</span><span>✳</span></div>
+        <div class="intro-copy"><span class="eyebrow">Your next edit starts here</span><h1 id="intro-title">Find your<br /><em>sound.</em></h1><p>Independent music, instrumentals, and sound effects for the moments you want people to feel.</p></div>
+        <div class="record-art" aria-hidden="true"><div class="record-disc"><div class="record-label">W<br /><span>33⅓</span></div></div><span class="record-caption">MADE FOR<br />YOUR NEXT EDIT.</span><span class="record-star">✳</span></div>
+        <div class="manifesto"><div><span class="eyebrow">MADE FOR CREATORS</span><h2>Sound brings it to life.</h2></div><p>From the first cut to the final frame, find a sound for every idea.</p></div>
+        <div class="service-list"><div><span>01</span><strong>Music for your edits</strong><small>Independent sounds for reels and videos.</small></div><div><span>02</span><strong>Instrumentals & more</strong><small>Find the mood behind your story.</small></div><div><span>03</span><strong>Sound effects, too</strong><small>The little details that make a moment.</small></div></div>
+        <div class="panel-bottom">MADE INDEPENDENTLY <span>✳</span> MADE TO CREATE</div>
       </section>
-
-      <!-- MIDDLE: WALLPAPER COLLECTIONS -->
       <section class="panel library-panel" id="writing" aria-labelledby="library-title">
-        <div class="library-header">
-          <span class="eyebrow">The Wallora collection</span>
-          <h2 id="library-title">Wallpaper Collections</h2>
-          <p>Explore twelve distinctive wallpaper collections.</p>
-        </div>
+        <div class="panel-kicker"><span>EXPLORE THE LIBRARY</span><span>MUSIC / INSTRUMENTALS / SFX</span></div>
+        <div class="library-header"><span class="eyebrow">Find the sound for your story</span><h2 id="library-title">Your creative <em>soundtrack.</em></h2><p>Explore sound effects and music made for your next reel, video, or edit.</p></div>
+        <div class="filter-bar" aria-label="Browse sound collections"><button class="filter active" data-filter="All" aria-pressed="true">All sounds</button><button class="filter" data-filter="Effects" aria-pressed="false">Effects</button><button class="filter" data-filter="Editing" aria-pressed="false">Editing</button></div>
         <div class="library-catalog" id="library-catalog"></div>
+        <p class="catalog-note">Sound collection preview. A subscription is required for access.</p>
       </section>
-
-      <!-- RIGHT: ORDER / PAYMENT -->
       <section class="panel checkout-panel" id="order" aria-labelledby="checkout-title">
-        <div class="checkout-header">
-          <span class="eyebrow">Select Your Wallpaper Bundle</span>
-          <h2 id="checkout-title">Select Your Wallpaper Bundle</h2>
+        <div class="panel-kicker"><span>CHOOSE YOUR PLAN</span><span>✳</span></div>
+        <div class="checkout-header"><span class="eyebrow">Made for your workflow</span><h2 id="checkout-title" tabindex="-1">More sound. <em>More possibilities.</em></h2><p>Choose the access that fits how you create, from listening to flexible downloads.</p></div>
+        <div class="plans" aria-label="Monthly membership plans">
+          <article class="plan-card"><div class="plan-top"><div><span class="plan-label">THE LISTENING PLAN</span><h3>Club</h3></div><p class="price">$19.99<span> / month</span></p></div><p>Explore the full library and listen to your heart’s content.</p><ul><li>Full library access</li><li>Listening access</li></ul><button class="plan-button" type="button" data-plan="Club">Choose Club</button></article>
+          <article class="plan-card featured"><div class="plan-top"><div><span class="plan-label">THE CREATOR PLAN</span><h3>House</h3></div><p class="price">$29.99<span> / month</span></p></div><p>Everything in Club, with downloads for your creative workflow.</p><ul><li>Full library and listening access</li><li>Downloading rights</li></ul><button class="plan-button" type="button" data-plan="House">Choose House</button></article>
+          <article class="plan-card"><div class="plan-top"><div><span class="plan-label">THE ULTIMATE PLAN</span><h3>Vibe</h3></div><p class="price">$99.99<span> / month</span></p></div><p>More ways to work with the sounds you love.</p><ul><li>Everything in House</li><li>320 kbps audio downloads</li><li>Five download formats</li><li>More features</li></ul><button class="plan-button" type="button" data-plan="Vibe">Choose Vibe</button></article>
         </div>
-        <div id="payment-form">
-          <fieldset class="choice-section">
-            <legend>Wallpaper Bundle Collections</legend>
-            <div class="type-options" role="group" aria-label="Wallpaper bundle collections">
-              <button class="choice-button type-choice active" type="button" data-value="Samurai’s Horizon" aria-pressed="true">Samurai’s Horizon</button>
-              <button class="choice-button type-choice" type="button" data-value="Sunset Reflections" aria-pressed="false">Sunset Reflections</button>
-              <button class="choice-button type-choice" type="button" data-value="Mediterranean Serenity" aria-pressed="false">Mediterranean Serenity</button>
-              <button class="choice-button type-choice" type="button" data-value="Crossgray River Landscape" aria-pressed="false">Crossgray River Landscape</button>
-              <button class="choice-button type-choice" type="button" data-value="Cyber Fiction" aria-pressed="false">Cyber Fiction</button>
-              <button class="choice-button type-choice" type="button" data-value="Indian Heritage Sunset" aria-pressed="false">Indian Heritage Sunset</button>
-              <button class="choice-button type-choice" type="button" data-value="Japanese Landscape" aria-pressed="false">Japanese Landscape</button>
-              <button class="choice-button type-choice" type="button" data-value="Kashmiri Twilight" aria-pressed="false">Kashmiri Twilight</button>
-              <button class="choice-button type-choice" type="button" data-value="Serene Lake" aria-pressed="false">Serene Lake</button>
-              <button class="choice-button type-choice" type="button" data-value="China Heritage" aria-pressed="false">China Heritage</button>
-              <button class="choice-button type-choice" type="button" data-value="Japan Heritage" aria-pressed="false">Japan Heritage</button>
-              <button class="choice-button type-choice" type="button" data-value="Turkey Heritage" aria-pressed="false">Turkey Heritage</button>
-            </div>
-            <input id="story-type" name="storyType" type="hidden" value="Samurai’s Horizon" />
-          </fieldset>
-
-          <a class="pay-button" href="https://buymeacoffee.com/wallora" target="_blank" rel="noopener noreferrer">
-            <span>Buy 4K Digital Prints From My Shop</span>
-            <span aria-hidden="true">→</span>
-          </a>
-          <a class="buymeacoffee-button" href="https://www.buymeacoffee.com/wallora" target="_blank" rel="noopener noreferrer" aria-label="For My Art — Buy Me a Coffee">
-            <img src="https://img.buymeacoffee.com/button-api/?text=For%20My%20Art&amp;emoji=%F0%9F%8E%A8&amp;slug=wallora&amp;button_colour=ffffff&amp;font_colour=000000&amp;font_family=Bree&amp;outline_colour=000000&amp;coffee_colour=FFDD00" alt="For My Art 🎨 — Buy Me a Coffee" loading="lazy" />
-          </a>
-        </div>
-
+        <p class="contact-note">Plans are not available to purchase yet. Select a plan to ask about it by email.</p>
+        <div class="panel-bottom">INDEPENDENT SOUND <span>✳</span> CREATIVE FREEDOM</div>
       </section>
     </main>
-
-    <footer class="site-footer">
-      <span>© <span id="year"></span> Wallora</span>
-      <nav class="footer-links" aria-label="Footer navigation">
-        <a href="about.html">About Us</a>
-      </nav>
-      <span class="footer-tagline">Wallpapers • Style • Atmosphere</span>
-    </footer>
+    <footer class="site-footer"><span>© <span id="year"></span> WALLORA MUSIC</span><span class="footer-tagline">INDEPENDENT SOUND. ENDLESS IDEAS.</span><a href="about.html">ABOUT US ↗</a></footer>
   </div>
-
-  <dialog class="wallpaper-dialog" id="wallpaper-dialog" aria-labelledby="wallpaper-dialog-title">
-    <button class="wallpaper-dialog-close" type="button" aria-label="Close wallpaper preview">×</button>
-    <img class="wallpaper-dialog-image" src="" alt="" />
-    <div class="wallpaper-dialog-details">
-      <span class="eyebrow">Wallpaper preview</span>
-      <h2 class="wallpaper-dialog-title" id="wallpaper-dialog-title"></h2>
-      <label for="wallpaper-email">Email</label>
-      <input id="wallpaper-email" type="email" autocomplete="email" placeholder="you@example.com" required />
-      <button class="pay-button wallpaper-get-button" type="button"><span>Get</span><span aria-hidden="true">→</span></button>
-    </div>
+  <dialog class="access-dialog" id="access-dialog" aria-labelledby="access-title">
+    <button class="dialog-close" type="button" aria-label="Close">×</button>
+    <span class="eyebrow">UNLOCK THE LIBRARY</span>
+    <h2 id="access-title">Get access to this sound.</h2>
+    <p>Enter your email and explore our subscription plans to access <strong id="selected-sound"></strong>.</p>
+    <form id="access-form"><label for="access-email">Email address</label><input id="access-email" type="email" placeholder="you@example.com" autocomplete="email" required><button class="pay-button" type="submit">See subscription plans</button></form>
+    <small>Plans are not available to purchase yet. You can inquire by email.</small>
   </dialog>
-
-  <dialog class="wallpaper-dialog add-review-dialog" id="add-review-dialog" aria-labelledby="add-review-title">
-    <button class="wallpaper-dialog-close" type="button" aria-label="Close add review form">×</button>
-    <form id="add-review-form" class="add-review-form">
-      <span class="eyebrow">Your experience</span>
-      <h2 id="add-review-title">Add a review</h2>
-      <label for="reviewer-name">Name</label>
-      <input id="reviewer-name" name="name" type="text" autocomplete="name" maxlength="80" required />
-      <label for="review-type">Wallpaper type</label>
-      <select id="review-type" name="type" required>
-        <option value="Desktop wallpaper">Desktop wallpaper</option>
-        <option value="Mac wallpaper">Mac wallpaper</option>
-        <option value="iPhone wallpaper">iPhone wallpaper</option>
-        <option value="Home screen">Home screen</option>
-        <option value="Workspace setup">Workspace setup</option>
-        <option value="Nature wallpaper">Nature wallpaper</option>
-        <option value="Landscape design">Landscape design</option>
-        <option value="Digital download">Digital download</option>
-      </select>
-      <label for="review-comment">Comment</label>
-      <textarea id="review-comment" name="comment" rows="5" maxlength="600" required></textarea>
-      <button class="pay-button" type="submit"><span>Submit review</span><span aria-hidden="true">→</span></button>
-    </form>
-  </dialog>
-
   <script src="script.js"></script>
 </body>
 </html>

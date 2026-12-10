@@ -1,30 +1,7 @@
-# Wallora — Wallpaper Collections
+# Wallora Music
 
-A fixed-screen three-column website. Each column scrolls independently while the page stays fitted to the viewport:
+A responsive, three-panel concept for an independent music and sound effects library. Visitors can explore illustrative Effects and Editing sound collections and compare monthly Club, House, and Vibe plans. Tracks, playback, downloads, subscriptions, and checkout are not connected yet. Selecting a cover requests an email before showing plans; plan buttons open an email inquiry.
 
-- Left: customer reviews and a dynamically calculated rating
-- Middle: twelve wallpaper collections with format tags and previews
-- Right: wallpaper bundle selector linking to the Wallora shop
+Open `index.html` in a browser or run `python3 -m http.server 8000` and visit `http://localhost:8000`. Update the contact address in `about.html` and `script.js` when the library contact is ready.
 
-## Files
-
-- `index.html` — website structure
-- `about.html` — About Us page
-- `styles.css` — full responsive styling
-- `script.js` — wallpaper collections, reviews, navigation, and order form handling
-
-## Run locally
-
-Open `index.html` in a browser, or serve the folder with any local web server.
-
-Example:
-
-```bash
-python3 -m http.server 8000
-```
-
-Then visit `http://localhost:8000`.
-
-## Payment setup
-
-The shop button links to Buy Me a Coffee. Wallpaper previews include an email prompt and a delivery confirmation message; email delivery is not connected to a service yet. Reviews added through the review form are stored in that browser's local storage.
+See [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) for the repository map.
